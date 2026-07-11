@@ -65,7 +65,6 @@ class InstalledBrowserHandler : BrowserDataHandler {
                 getString(R.string.open_error, browserData.getNameWithTimeout(this)),
                 Toast.LENGTH_LONG
             ).show()
-            return
         }
     }
 
