@@ -4,7 +4,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
 import com.github.redborsch.browserpicker.customizer.model.CustomizerViewModel
 import com.github.redborsch.lifecycle.launchOnEachStart
-import com.github.redborsch.recyclerview.setVerticalLinearLayoutManager
+import com.github.redborsch.recyclerview.setupVerticalLinearLayoutManager
 
 class CustomizerListHelper(
     private val viewModel: CustomizerViewModel,
@@ -14,7 +14,7 @@ class CustomizerListHelper(
     private val adapter = CustomizerAdapter(lifecycleOwner)
 
     fun setUp(list: RecyclerView) {
-        list.setVerticalLinearLayoutManager()
+        list.setupVerticalLinearLayoutManager()
         list.adapter = adapter
 
         lifecycleOwner.updateBrowserList()

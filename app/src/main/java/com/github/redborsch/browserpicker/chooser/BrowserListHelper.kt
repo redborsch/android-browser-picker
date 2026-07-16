@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.github.redborsch.browserpicker.common.Settings
 import com.github.redborsch.browserpicker.shared.ui.BrowserListAdapter
 import com.github.redborsch.lifecycle.launchOnEachStart
-import com.github.redborsch.recyclerview.setVerticalLinearLayoutManager
+import com.github.redborsch.recyclerview.setupVerticalLinearLayoutManager
 
 class BrowserListHelper(
     private val viewModel: BrowserChooserViewModel,
@@ -22,7 +22,7 @@ class BrowserListHelper(
     init {
         applySettings(viewModel.settings)
 
-        browserList.setVerticalLinearLayoutManager()
+        browserList.setupVerticalLinearLayoutManager()
         browserList.adapter = adapter
 
         with(lifecycleOwner) {

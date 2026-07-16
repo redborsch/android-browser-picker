@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.github.redborsch.browserpicker.playground"
-    compileSdk = 36
+    compileSdk = 37
 
     buildFeatures {
         viewBinding = true

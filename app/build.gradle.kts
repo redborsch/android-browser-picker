@@ -8,9 +8,7 @@ plugins {
 android {
     namespace = "com.github.redborsch.browserpicker"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version = release(37)
     }
 
     buildFeatures {

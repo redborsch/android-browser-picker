@@ -2,8 +2,8 @@ package com.github.redborsch.browserpicker.shared.system.browser
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.os.Bundle
 import android.provider.Settings
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import com.github.redborsch.log.getLogger
 
@@ -28,7 +28,9 @@ internal class DefaultStrategy(
             )
             putExtra(
                 SETTINGS_SHOW_FRAGMENT_ARGS,
-                bundleOf(SETTINGS_SELECT_OPTION_KEY to DEFAULT_BROWSER_APP_OPTION),
+                Bundle(1).apply {
+                    putString(SETTINGS_SELECT_OPTION_KEY, DEFAULT_BROWSER_APP_OPTION)
+                }
             )
         }
 

@@ -8,7 +8,7 @@ import com.github.redborsch.browserpicker.playground.databinding.ActivityMainBin
 import com.github.redborsch.browserpicker.shared.system.createViewIntent
 import com.github.redborsch.browserpicker.shared.ui.BrowserListAdapter
 import com.github.redborsch.lifecycle.launchOnEachStart
-import com.github.redborsch.recyclerview.setVerticalLinearLayoutManager
+import com.github.redborsch.recyclerview.setupVerticalLinearLayoutManager
 
 class UiHelper(
     private val viewModel: MainViewModel,
@@ -18,13 +18,15 @@ class UiHelper(
         binding: ActivityMainBinding,
         lifecycleOwner: LifecycleOwner,
     ) {
-        val adapter = BrowserListAdapter(lifecycleOwner) {
-            val intent = createViewIntent(MainViewModel.uri, it.packageName)
-            binding.root.context.startActivity(intent)
+        val adapter = BrowserListAdapter(lifecycleOwner).apply {
+            onBrowserSelectedListener = {
+                val intent = createViewIntent(MainViewModel.uri, it.packageName)
+                binding.root.context.startActivity(intent)
+            }
         }
         with(binding) {
             setUpRepoSelector(repoSelector)
-            browserList.setVerticalLinearLayoutManager()
+            browserList.setupVerticalLinearLayoutManager()
             browserList.adapter = adapter
         }
         lifecycleOwner.observeState(binding, adapter)

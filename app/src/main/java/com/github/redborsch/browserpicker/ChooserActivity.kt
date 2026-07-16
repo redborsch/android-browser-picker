@@ -41,15 +41,21 @@ class ChooserActivity : FragmentActivity() {
         finish()
     }
 
+    // TODO extract this logic
     private fun cleanupOldTasks() {
+        val currentTaskId = taskId
+        log.d { "Current task id: $currentTaskId" }
         activityManager.appTasks
             .asSequence()
-            .ignoreCurrentTask()
-            .forEachIndexed { index, task ->
-                log.v { "Task $index ${task.taskInfo}" }
-                if (AbstractChooserActivity.isChooserIntent(task.taskInfo.baseIntent)) {
+            .mapNotNull {
+                TaskWrapper(it)
+            }
+            .ignoreTask(currentTaskId)
+            .forEachIndexed { index, wrapper ->
+                log.v { "Task $index ${wrapper.info}" }
+                if (AbstractChooserActivity.isChooserIntent(wrapper.info.baseIntent)) {
                     log.d { "Closing task $index" }
-                    task.finishAndRemoveTask()
+                    wrapper.task.finishAndRemoveTask()
                 }
             }
     }
@@ -63,13 +69,8 @@ class ChooserActivity : FragmentActivity() {
         return result
     }
 
-    private fun Sequence<ActivityManager.AppTask>.ignoreCurrentTask() = run {
-        val currentTaskId = taskId
-        log.d { "Filtering out current task: $currentTaskId" }
-        filter {
-            log.v { "Filtering out task: ${it.taskInfo}" }
-            it.taskInfo.taskIdCompat != taskId
-        }
+    private fun Sequence<TaskWrapper>.ignoreTask(taskId: Int) = filter {
+        it.id != taskId
     }
 
     companion object {
@@ -90,6 +91,19 @@ class ChooserActivity : FragmentActivity() {
             }
             putExtra(EXTRA_FORCE_IN_APP, true)
         }
+    }
+}
+
+private class TaskWrapper private constructor(
+    val task: ActivityManager.AppTask,
+    val info: ActivityManager.RecentTaskInfo,
+) {
+
+    val id: Int get() = info.taskIdCompat
+
+    companion object {
+        operator fun invoke(task: ActivityManager.AppTask): TaskWrapper? =
+            task.taskInfo?.let { TaskWrapper(task, it) }
 
         private val ActivityManager.RecentTaskInfo.taskIdCompat: Int
             get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
