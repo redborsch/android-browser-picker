@@ -19,7 +19,7 @@ android {
     defaultConfig {
         applicationId = "com.github.redborsch.browserpicker"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 9
         versionName = "2.1.2"
 
