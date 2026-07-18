@@ -56,9 +56,9 @@ class InstalledBrowserHandler : BrowserDataHandler {
     }
 
     private fun Activity.launch(intent: Intent, browserData: BrowserData) {
-        try {
+        runCatching {
             startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
+        }.onFailure { e ->
             log.e(e) { "Error opening $intent, browser $browserData" }
             Toast.makeText(
                 this,
