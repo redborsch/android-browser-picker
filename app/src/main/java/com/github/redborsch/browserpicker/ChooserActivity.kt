@@ -1,29 +1,26 @@
 package com.github.redborsch.browserpicker
 
-import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import androidx.core.net.toUri
 import androidx.fragment.app.FragmentActivity
 import com.github.redborsch.browserpicker.chooser.AbstractChooserActivity
 import com.github.redborsch.browserpicker.chooser.BottomSheetChooserActivity
 import com.github.redborsch.browserpicker.chooser.MultiWindowChooserActivity
+import com.github.redborsch.browserpicker.chooser.TaskCleaner
 import com.github.redborsch.browserpicker.common.Settings
 import com.github.redborsch.browserpicker.common.activityManager
 import com.github.redborsch.browserpicker.common.makeCopyWithoutComponent
 import com.github.redborsch.browserpicker.shared.repository.BrowserListSettings
-import com.github.redborsch.log.getLogger
 
 class ChooserActivity : FragmentActivity() {
-
-    private val log = getLogger()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        cleanupOldTasks()
+        TaskCleaner().execute(activityManager, currentTaskId = taskId)
+
         processBrowserIntent(intent.makeCopyWithoutComponent())
     }
 
@@ -42,25 +39,6 @@ class ChooserActivity : FragmentActivity() {
         finish()
     }
 
-    // TODO extract this logic
-    private fun cleanupOldTasks() {
-        val currentTaskId = taskId
-        log.d { "Current task id: $currentTaskId" }
-        activityManager.appTasks
-            .asSequence()
-            .mapNotNull {
-                TaskWrapper(it)
-            }
-            .ignoreTask(currentTaskId)
-            .forEachIndexed { index, wrapper ->
-                log.v { "Task $index ${wrapper.info}" }
-                if (AbstractChooserActivity.isChooserIntent(wrapper.info.baseIntent)) {
-                    log.d { "Closing task $index" }
-                    wrapper.task.finishAndRemoveTask()
-                }
-            }
-    }
-
     /**
      * Don't pass the internal flag to the actual picker Activity.
      */
@@ -68,10 +46,6 @@ class ChooserActivity : FragmentActivity() {
         val result = getBooleanExtra(EXTRA_FORCE_IN_APP, false)
         removeExtra(EXTRA_FORCE_IN_APP)
         return result
-    }
-
-    private fun Sequence<TaskWrapper>.ignoreTask(taskId: Int) = filter {
-        it.id != taskId
     }
 
     companion object {
@@ -92,26 +66,5 @@ class ChooserActivity : FragmentActivity() {
             }
             putExtra(EXTRA_FORCE_IN_APP, true)
         }
-    }
-}
-
-private class TaskWrapper private constructor(
-    val task: ActivityManager.AppTask,
-    val info: ActivityManager.RecentTaskInfo,
-) {
-
-    val id: Int get() = info.taskIdCompat
-
-    companion object {
-        operator fun invoke(task: ActivityManager.AppTask): TaskWrapper? =
-            task.taskInfo?.let { TaskWrapper(task, it) }
-
-        private val ActivityManager.RecentTaskInfo.taskIdCompat: Int
-            get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                taskId
-            } else {
-                @Suppress("DEPRECATION")
-                id
-            }
     }
 }
