@@ -1,10 +1,12 @@
 # Android Browser Picker
 
+Brings back the possibility to choose a web browser when opening links on Android.
+
 [![Download on Google Play](docs/img/google-play.png)](https://play.google.com/store/apps/details?id=com.github.redborsch.browserpicker)
 
 ## Why this project
 
-Some years ago it was possible to avoid setting a default browser on Android. This allowed to see this simple picker when opening links from different apps:
+Originally it was possible to avoid setting a default browser on Android. This allowed to see this simple picker when opening links from different apps:
 
 ![System browser picker on Android 8.1 "Oreo", API 27](img/system-browser-picker-api27.png)
 
@@ -20,7 +22,7 @@ So, because of this need for choice this application was born. At first as a ver
 ![Settings](docs/img/screenshot_settings.png)
 ![Customization](docs/img/screenshot_customization.png)
 
-- Can be used 2 modes:
+- Can be used in 2 modes:
   - as the default browser: will handle the incoming links and display the picker with the list of browsers and actions that can open it.
 
     https://github.com/user-attachments/assets/6c16a82b-f153-4c51-926a-1e4941f27752
