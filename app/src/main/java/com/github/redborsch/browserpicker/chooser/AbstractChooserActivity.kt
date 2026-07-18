@@ -67,6 +67,9 @@ abstract class AbstractChooserActivity : AppCompatActivity {
     private fun maybeReshare(intent: Intent) {
         if (intent.action != Intent.ACTION_SEND) return
 
+        // Prevents potential android.os.FileUriExposedException
+        if (intent.data?.scheme == "file") return
+
         val context = this@AbstractChooserActivity
         Toast.makeText(
             context,
