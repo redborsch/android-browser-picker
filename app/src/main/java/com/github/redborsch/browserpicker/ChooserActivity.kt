@@ -12,6 +12,7 @@ import com.github.redborsch.browserpicker.chooser.BottomSheetChooserActivity
 import com.github.redborsch.browserpicker.chooser.MultiWindowChooserActivity
 import com.github.redborsch.browserpicker.common.Settings
 import com.github.redborsch.browserpicker.common.activityManager
+import com.github.redborsch.browserpicker.common.makeCopyWithoutComponent
 import com.github.redborsch.browserpicker.shared.repository.BrowserListSettings
 import com.github.redborsch.log.getLogger
 
@@ -23,7 +24,7 @@ class ChooserActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
 
         cleanupOldTasks()
-        processBrowserIntent(intent)
+        processBrowserIntent(intent.makeCopyWithoutComponent())
     }
 
     private fun processBrowserIntent(intent: Intent) {

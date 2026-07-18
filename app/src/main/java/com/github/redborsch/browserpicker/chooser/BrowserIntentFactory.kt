@@ -15,16 +15,14 @@ interface BrowserIntentFactory {
 }
 
 fun BrowserIntentFactory(intent: Intent, useOriginalIntent: Boolean): BrowserIntentFactory? =
-    if (intent.action == Intent.ACTION_SEND) {
-        val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return null
-        val uri = extractUriFromText(text) ?: return null
-        OnlyUri(uri)
-    } else {
-        if (useOriginalIntent) {
-            OriginalIntent(intent)
-        } else {
-            OnlyUri(intent.data ?: return null)
+    when {
+        intent.action == Intent.ACTION_SEND -> {
+            val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return null
+            val uri = extractUriFromText(text) ?: return null
+            OnlyUri(uri)
         }
+        useOriginalIntent -> OriginalIntent(intent)
+        else -> OnlyUri(intent.data ?: return null)
     }
 
 private fun extractUriFromText(text: String): Uri? {
