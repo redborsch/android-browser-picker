@@ -54,29 +54,20 @@ fun FragmentManager.resetCurrentFragment(tag: String, container: View) {
 
 /**
  * Shows the dialog provided by the supplied [factory] unless the dialog with the supplied [tag]
- * already exists. When [forceReplace] is true, then it actually removes the previous instance and
- * shows the new one.
+ * already exists. Might not show the dialog if the [FragmentManager] state has already been saved,
+ * so make sure to call this function repeatedly when showing a fragment not on user action
+ * (but on Activity start, for example).
  */
 inline fun <F : DialogFragment> FragmentManager.showDialog(
     tag: String,
-    forceReplace: Boolean = false,
     factory: () -> F,
 ) {
-    val existing = findFragmentByTag(tag)
-    if (forceReplace) {
-        factory().show(
-            beginTransaction()
-                .apply {
-                    if (existing != null) {
-                        remove(existing)
-                    }
-                },
-            tag,
-        )
-    } else {
-        if (existing != null) {
-            return
-        }
-        factory().show(this, tag)
+    if (isStateSaved) {
+        return
     }
+    val existing = findFragmentByTag(tag)
+    if (existing != null) {
+        return
+    }
+    factory().show(this, tag)
 }
