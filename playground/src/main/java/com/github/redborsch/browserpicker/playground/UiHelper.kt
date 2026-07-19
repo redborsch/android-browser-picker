@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.github.redborsch.browserpicker.playground.databinding.ActivityMainBinding
 import com.github.redborsch.browserpicker.shared.system.createViewIntent
 import com.github.redborsch.browserpicker.shared.ui.BrowserListAdapter
@@ -18,7 +19,7 @@ class UiHelper(
         binding: ActivityMainBinding,
         lifecycleOwner: LifecycleOwner,
     ) {
-        val adapter = BrowserListAdapter(lifecycleOwner).apply {
+        val adapter = BrowserListAdapter(lifecycleOwner.lifecycleScope).apply {
             onBrowserSelectedListener = {
                 val intent = createViewIntent(MainViewModel.uri, it.packageName)
                 binding.root.context.startActivity(intent)

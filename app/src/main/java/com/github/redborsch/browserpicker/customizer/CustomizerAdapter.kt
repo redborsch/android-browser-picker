@@ -2,13 +2,13 @@ package com.github.redborsch.browserpicker.customizer
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.lifecycle.LifecycleOwner
 import com.github.redborsch.browserpicker.customizer.model.CustomizerData
 import com.github.redborsch.browserpicker.databinding.ItemCustomizerEntryBinding
 import com.github.redborsch.recyclerview.DragRecyclerViewAdapter
+import kotlinx.coroutines.CoroutineScope
 
 class CustomizerAdapter(
-    private val lifecycleOwner: LifecycleOwner,
+    private val lifecycleScope: CoroutineScope,
 ) : DragRecyclerViewAdapter<CustomizerViewHolder, CustomizerData>() {
 
     override fun onCreateViewHolder(
@@ -24,7 +24,7 @@ class CustomizerAdapter(
         holder: CustomizerViewHolder,
         position: Int
     ) {
-        holder.bind(data!![position], lifecycleOwner)
+        holder.bind(data!![position], lifecycleScope)
     }
 
     override fun onViewRecycled(holder: CustomizerViewHolder) {

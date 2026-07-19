@@ -1,18 +1,15 @@
 package com.github.redborsch.browserpicker.shared.ui
 
 import android.content.Context
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.github.redborsch.browserpicker.shared.databinding.ItemBrowserEntryBinding
 import com.github.redborsch.browserpicker.shared.model.BrowserData
+import com.github.redborsch.browserpicker.shared.model.loadBrowserNameWithFallback
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.selects.onTimeout
-import kotlinx.coroutines.selects.select
 import kotlin.time.Duration.Companion.milliseconds
 
 class BrowserEntryViewHolder(
@@ -38,13 +35,13 @@ class BrowserEntryViewHolder(
         }
     }
 
-    fun bind(browserData: BrowserData, lifecycleOwner: LifecycleOwner) {
+    fun bind(browserData: BrowserData, lifecycleScope: CoroutineScope) {
         this.browserData = browserData
 
         val context = binding.root.context
 
         binding.browserIcon.setImageDrawable(null)
-        lastJob = lifecycleOwner.lifecycleScope.launch {
+        lastJob = lifecycleScope.launch {
             asyncLoadBrowserName(context, browserData).start()
             asyncLoadBrowserIcon(context, browserData).start()
         }
@@ -52,18 +49,11 @@ class BrowserEntryViewHolder(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun CoroutineScope.asyncLoadBrowserName(context: Context, browserData: BrowserData) = async {
-        val browserNameAsync = async {
-            browserData.getName(context)
+        val (name, continuation) = loadBrowserNameWithFallback(context, browserData, 10.milliseconds)
+        binding.browserName.text = name
+        if (continuation != null) {
+            binding.browserName.text = continuation.await()
         }
-        binding.browserName.text = select {
-            onTimeout(10.milliseconds) {
-                browserData.packageName
-            }
-            browserNameAsync.onAwait {
-                it
-            }
-        }
-        binding.browserName.text = browserNameAsync.await()
     }
 
     private fun CoroutineScope.asyncLoadBrowserIcon(context: Context, browserData: BrowserData) = async {

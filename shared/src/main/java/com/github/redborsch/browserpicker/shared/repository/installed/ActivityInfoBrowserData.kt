@@ -15,11 +15,19 @@ internal class ActivityInfoBrowserData(
     override val packageName: String
         get() = activityInfo.packageName
 
-    override suspend fun getName(context: Context): CharSequence = withContext(Dispatchers.Default) {
-        activityInfo.loadLabel(context.packageManager)
-    }
+    @Volatile
+    private var cachedName: CharSequence? = null
+
+    override suspend fun getName(context: Context): CharSequence =
+        cachedName ?: context.loadName().also {
+            cachedName = it
+        }
 
     override suspend fun loadIcon(context: Context): Drawable? = context.loadIcon()
+
+    private suspend fun Context.loadName(): CharSequence = withContext(Dispatchers.Default) {
+        activityInfo.loadLabel(packageManager)
+    }
 
     @JvmName("loadIconFromContext")
     private suspend fun Context.loadIcon() = withContext(Dispatchers.Default) {

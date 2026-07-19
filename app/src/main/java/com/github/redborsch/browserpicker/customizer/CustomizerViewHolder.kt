@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
 import com.github.redborsch.browserpicker.R
 import com.github.redborsch.browserpicker.customizer.model.CustomizerItem
@@ -14,6 +13,7 @@ import com.github.redborsch.recyclerview.DragController
 import com.github.redborsch.recyclerview.DragHandlerTouchListener
 import com.github.redborsch.recyclerview.DragKeyListener
 import com.github.redborsch.recyclerview.DraggableViewHolder
+import kotlinx.coroutines.CoroutineScope
 
 @SuppressLint("ClickableViewAccessibility")
 class CustomizerViewHolder(
@@ -35,9 +35,9 @@ class CustomizerViewHolder(
         binding.cardView.setOnKeyListener(DragKeyListener(this, dragController))
     }
 
-    fun bind(item: CustomizerItem, lifecycleOwner: LifecycleOwner) {
+    fun bind(item: CustomizerItem, lifecycleScope: CoroutineScope) {
         this.item = item
-        wrappedViewHolder.bind(item.browserData, lifecycleOwner)
+        wrappedViewHolder.bind(item.browserData, lifecycleScope)
         bindVisibility(item)
     }
 

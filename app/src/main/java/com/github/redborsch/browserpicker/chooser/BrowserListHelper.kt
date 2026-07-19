@@ -3,6 +3,7 @@ package com.github.redborsch.browserpicker.chooser
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.github.redborsch.browserpicker.common.Settings
 import com.github.redborsch.browserpicker.shared.ui.BrowserListAdapter
@@ -17,7 +18,7 @@ class BrowserListHelper(
     private val linkView: TextView,
 ) {
 
-    private val adapter = BrowserListAdapter(lifecycleOwner)
+    private val adapter = BrowserListAdapter(lifecycleOwner.lifecycleScope)
 
     init {
         applySettings(viewModel.settings)

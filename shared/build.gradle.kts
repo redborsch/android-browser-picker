@@ -48,6 +48,9 @@ dependencies {
     testImplementation(libs.junit)
     // For equality comparison as a test-only alternative to data classes.
     testImplementation(libs.gson)
+    testImplementation(libs.mockito.kotlin)
+    testImplementation(libs.kotlin.test)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

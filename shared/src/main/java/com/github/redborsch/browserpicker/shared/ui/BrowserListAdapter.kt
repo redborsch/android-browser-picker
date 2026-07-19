@@ -3,13 +3,13 @@ package com.github.redborsch.browserpicker.shared.ui
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
 import com.github.redborsch.browserpicker.shared.databinding.ItemBrowserEntryBinding
 import com.github.redborsch.browserpicker.shared.model.BrowserData
+import kotlinx.coroutines.CoroutineScope
 
 class BrowserListAdapter(
-    private val lifecycleOwner: LifecycleOwner,
+    private val lifecycleScope: CoroutineScope,
 ) : RecyclerView.Adapter<BrowserEntryViewHolder>() {
 
     var onBrowserSelectedListener: OnBrowserSelectedListener? = null
@@ -34,7 +34,7 @@ class BrowserListAdapter(
     override fun getItemCount(): Int = browserList.size
 
     override fun onBindViewHolder(holder: BrowserEntryViewHolder, position: Int) =
-        holder.bind(browserList[position], lifecycleOwner)
+        holder.bind(browserList[position], lifecycleScope)
 
     override fun onViewRecycled(holder: BrowserEntryViewHolder) {
         holder.recycle()
