@@ -25,5 +25,6 @@
         android:layout_gravity="center_vertical"
         android:ellipsize="end"
         android:paddingStart="4dp"
+        android:paddingEnd="4dp"
         tools:text="Browser Name" />
 </LinearLayout>
