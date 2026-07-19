@@ -2,5 +2,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <dimen name="standard_padding">16dp</dimen>
 
-    <bool name="config_materialPreferenceIconSpaceReserved" tools:override="true">false</bool>
+    <bool name="config_materialPreferenceIconSpaceReserved" tools:override="true" tools:ignore="UnusedResources">false</bool>
 </resources>

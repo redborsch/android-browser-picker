@@ -37,7 +37,6 @@
     <string name="settings_reset_warning_title">Reset settings?</string>
     <string name="settings_reset_warning_explanation">Settings will be reset to their default values, all customizations will be lost.</string>
     <!-- Settings menu -->
-    <string name="menu_try">Test it!</string>
     <string name="menu_reset_settings">Reset settings…</string>
 
     <!-- Navigation -->
