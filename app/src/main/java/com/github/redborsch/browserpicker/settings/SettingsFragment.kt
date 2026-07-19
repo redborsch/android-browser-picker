@@ -136,7 +136,9 @@ class SettingsFragment :
 private class UrlValidationStrategy : ValidationStrategy {
 
     @IgnoredOnParcel
-    private val schemeRegex = Globals.urlMatchRegex()
+    private val schemeRegex by lazy {
+        Globals.urlMatchRegex()
+    }
 
     @IgnoredOnParcel
     private val log = getLogger()
