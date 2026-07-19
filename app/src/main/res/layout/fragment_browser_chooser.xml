@@ -21,9 +21,10 @@
             app:navigationIcon="@drawable/outline_close_24"
             app:title="@string/open" />
 
-        <TextView
+        <com.github.redborsch.widget.ExpandableTextView
             android:id="@+id/link"
             style="@style/LightText"
+            android:background="?selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
