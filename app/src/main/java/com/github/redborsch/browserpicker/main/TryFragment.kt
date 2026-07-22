@@ -9,8 +9,7 @@ import com.github.redborsch.binding.ViewBindingFragment
 import com.github.redborsch.browserpicker.ChooserActivity
 import com.github.redborsch.browserpicker.databinding.FragmentMainTryBinding
 import com.github.redborsch.browserpicker.model.SetupViewModel
-import com.github.redborsch.insets.InsetLocation
-import com.github.redborsch.insets.applyInsetsAsPaddings
+import com.github.redborsch.insets.applyInsets
 import com.github.redborsch.lifecycle.launchOnEachStart
 
 class TryFragment : ViewBindingFragment<FragmentMainTryBinding>(
@@ -43,7 +42,9 @@ class TryFragment : ViewBindingFragment<FragmentMainTryBinding>(
                 setupInto.isVisible = isTried
             }
         }
-        root.applyInsetsAsPaddings(InsetLocation.BOTTOM)
+        applyInsets {
+            root.asPaddings { BOTTOM }
+        }
     }
 
     private fun openChooser() {

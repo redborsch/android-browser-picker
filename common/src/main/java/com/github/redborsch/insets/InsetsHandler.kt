@@ -7,9 +7,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsCompat.Type.InsetsType
 import com.github.redborsch.window.currentWindowBounds
 
+fun interface InsetsTypesProvider {
+    @InsetsType
+    fun provideInsetsTypes(): Int
+}
+
 internal abstract class AbstractInsetsHandler(
-    @param:InsetsType
-    private val typeMask: Int,
+    private val insetsTypesProvider: InsetsTypesProvider,
     private val strategy: InsetStrategy,
 ) : OnApplyWindowInsetsListener {
 
@@ -18,34 +22,30 @@ internal abstract class AbstractInsetsHandler(
         windowInsets: WindowInsetsCompat
     ): WindowInsetsCompat {
         val locations = provideLocations(v)
-        val insets = windowInsets.getInsets(typeMask)
+        val insets = windowInsets.getInsets(insetsTypesProvider.provideInsetsTypes())
         strategy.applyInsets(v, locations, insets)
         return windowInsets
     }
 
-    @InsetLocation
-    protected abstract fun provideLocations(v: View): Int
+    protected abstract fun provideLocations(v: View): InsetLocation
 }
 
 internal class InsetsHandler(
-    @InsetsType
-    typeMask: Int,
+    insetsTypesProvider: InsetsTypesProvider,
     strategy: InsetStrategy,
-    @param:InsetLocation
-    private val locations: Int,
-) : AbstractInsetsHandler(typeMask, strategy) {
+    private val locations: InsetLocation,
+) : AbstractInsetsHandler(insetsTypesProvider, strategy) {
 
-    override fun provideLocations(v: View): Int = locations
+    override fun provideLocations(v: View): InsetLocation = locations
 }
 
 internal class NonFullScreenInsetsHandler(
-    @InsetsType
-    typeMask: Int,
+    insetsTypesProvider: InsetsTypesProvider,
     strategy: InsetStrategy,
-) : AbstractInsetsHandler(typeMask, strategy) {
+) : AbstractInsetsHandler(insetsTypesProvider, strategy) {
 
     @SuppressLint("RestrictedApi")
-    override fun provideLocations(v: View): Int {
+    override fun provideLocations(v: View): InsetLocation {
         var locationFlags = InsetLocation.BOTTOM
         if (v.occupiesFullWidth) {
             locationFlags += InsetLocation { LEFT + RIGHT }

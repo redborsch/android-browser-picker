@@ -8,12 +8,11 @@ import androidx.appcompat.app.AppCompatActivity
 import com.github.redborsch.binding.setContentView
 import com.github.redborsch.browserpicker.R
 import com.github.redborsch.browserpicker.common.tryChooser
+import com.github.redborsch.browserpicker.common.tryFabHeight
 import com.github.redborsch.browserpicker.customizer.model.CustomizerViewModel
 import com.github.redborsch.browserpicker.databinding.ActivityCustomizerBinding
-import com.github.redborsch.insets.InsetLocation
 import com.github.redborsch.insets.applyDefaults
-import com.github.redborsch.insets.applyInsetsAsMargins
-import com.github.redborsch.insets.applyInsetsAsPaddings
+import com.github.redborsch.insets.applyInsets
 import com.github.redborsch.insets.enableEdgeToEdge
 import com.google.android.material.color.DynamicColors
 
@@ -62,12 +61,13 @@ class CustomizerActivity : AppCompatActivity() {
             tryChooser(customSettings = viewModel.currentData?.toBrowserListSettings())
         }
 
-        fabTryIt.applyInsetsAsMargins(
-            InsetLocation { LEFT + RIGHT + BOTTOM },
-            keepExisting = true,
-        )
-        recyclerView.applyInsetsAsPaddings(InsetLocation { LEFT + RIGHT + BOTTOM })
-        toolbar.applyInsetsAsMargins(InsetLocation { LEFT + RIGHT + TOP })
+        recyclerView.setPadding(0, 0, 0, resources.tryFabHeight)
+
+        applyInsets {
+            fabTryIt.asMargins(keepExisting = true) { LEFT + RIGHT + BOTTOM }
+            recyclerView.asPaddings(keepExisting = true) { LEFT + RIGHT + BOTTOM }
+            toolbar.asMargins { LEFT + RIGHT + TOP }
+        }
 
         protectionLayout.applyDefaults()
     }

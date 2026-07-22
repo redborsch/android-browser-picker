@@ -9,10 +9,8 @@ import com.github.redborsch.browserpicker.databinding.ActivityMainBinding
 import com.github.redborsch.browserpicker.main.NavigationHandler
 import com.github.redborsch.browserpicker.model.SetupViewModel
 import com.github.redborsch.browserpicker.settings.SettingsFragment
-import com.github.redborsch.insets.InsetLocation
 import com.github.redborsch.insets.applyDefaults
-import com.github.redborsch.insets.applyInsetsAsMargins
-import com.github.redborsch.insets.applyInsetsAsPaddings
+import com.github.redborsch.insets.applyInsets
 import com.github.redborsch.insets.enableEdgeToEdge
 import com.google.android.material.color.DynamicColors
 
@@ -52,9 +50,11 @@ class MainActivity : AppCompatActivity(), SettingsFragment.Host {
     private fun ActivityMainBinding.setUp() {
         setSupportActionBar(toolbar)
 
-        nestedScrollView.applyInsetsAsPaddings(InsetLocation { LEFT + RIGHT })
-        toolbar.applyInsetsAsMargins(InsetLocation { LEFT + RIGHT + TOP })
-        fabTryIt.applyInsetsAsMargins(InsetLocation.RIGHT, keepExisting = true)
+        applyInsets {
+            nestedScrollView.asPaddings { LEFT + RIGHT }
+            toolbar.asMargins { LEFT + RIGHT + TOP }
+            fabTryIt.asMargins(keepExisting = true) { RIGHT }
+        }
 
         fabTryIt.setOnClickListener {
             tryChooser()

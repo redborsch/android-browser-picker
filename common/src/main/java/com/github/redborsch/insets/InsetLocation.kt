@@ -1,21 +1,19 @@
 package com.github.redborsch.insets
 
-import androidx.annotation.IntDef
+@JvmInline
+value class InsetLocation @PublishedApi internal constructor(
+    private val value: Int,
+) {
 
-@Retention(AnnotationRetention.SOURCE)
-@IntDef(InsetLocation.LEFT, InsetLocation.TOP, InsetLocation.RIGHT, InsetLocation.BOTTOM)
-@Target(
-    AnnotationTarget.FUNCTION,
-    AnnotationTarget.VALUE_PARAMETER,
-    AnnotationTarget.FIELD,
-    AnnotationTarget.TYPE,
-)
-annotation class InsetLocation {
+    operator fun plus(another: InsetLocation): InsetLocation =  InsetLocation(value + another.value)
+
+    internal fun has(another: InsetLocation): Boolean = value and another.value == another.value
+
     companion object {
-        const val LEFT = 1 shl 0
-        const val TOP = 1 shl 1
-        const val RIGHT = 1 shl 2
-        const val BOTTOM = 1 shl 3
+        inline val LEFT get() = InsetLocation(1 shl 0)
+        inline val TOP get() = InsetLocation(1 shl 1)
+        inline val RIGHT get() = InsetLocation(1 shl 2)
+        inline val BOTTOM get() = InsetLocation(1 shl 3)
 
         /**
          * For convenience, to avoid prefixing each value. Can be used as follows:
@@ -23,18 +21,20 @@ annotation class InsetLocation {
          * InsetLocation { LEFT + RIGHT }
          * ```
          */
-        inline operator fun invoke(block: Companion.() -> Int): Int {
+        inline operator fun invoke(crossinline block: InsetLocationProvider): InsetLocation {
             return InsetLocation.block()
         }
     }
 }
 
-internal fun @InsetLocation Int.apply(
-    @InsetLocation flag: Int,
+typealias InsetLocationProvider = InsetLocation.Companion.() -> InsetLocation
+
+internal fun InsetLocation.apply(
+    flag: InsetLocation,
     valueIfSelected: Int,
     valueIfUnselected: Int,
 ): Int =
-    if (this and flag == flag) {
+    if (has(flag)) {
         valueIfSelected
     } else {
         valueIfUnselected

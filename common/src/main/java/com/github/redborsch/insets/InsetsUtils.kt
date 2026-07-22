@@ -3,60 +3,59 @@ package com.github.redborsch.insets
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
-import android.view.View
 import android.view.Window
-import androidx.core.view.ViewCompat
+import androidx.annotation.ColorInt
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.internal.EdgeToEdgeUtils
 
-fun Activity.enableEdgeToEdge() {
-    applyEdgeToEdgePatches(window)
+fun Activity.enableEdgeToEdge(
+    @ColorInt statusBarOverlapBackgroundColor: Int? = null,
+    @ColorInt navigationBarOverlapBackgroundColor: Int? = null,
+) {
+    applyEdgeToEdgePatches(
+        window,
+        statusBarOverlapBackgroundColor,
+        navigationBarOverlapBackgroundColor,
+    )
 }
 
 @SuppressLint("RestrictedApi")
-fun applyEdgeToEdgePatches(window: Window) {
+fun applyEdgeToEdgePatches(
+    window: Window,
+    @ColorInt statusBarOverlapBackgroundColor: Int? = null,
+    @ColorInt navigationBarOverlapBackgroundColor: Int? = null,
+) {
     // WindowCompat.enableEdgeToEdge(window) - Has issues on different Android versions!
-    EdgeToEdgeUtils.applyEdgeToEdge(window, true)
+    EdgeToEdgeUtils.applyEdgeToEdge(
+        window,
+        true,
+        statusBarOverlapBackgroundColor,
+        navigationBarOverlapBackgroundColor,
+    )
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         window.isNavigationBarContrastEnforced = false
     }
 }
 
-private val insetsTypes
-    get() = WindowInsetsCompat.Type.systemBars() or
+@PublishedApi
+@WindowInsetsCompat.Type.InsetsType
+internal val defaultInsetsTypes: Int get() =
+    WindowInsetsCompat.Type.systemBars() or
             WindowInsetsCompat.Type.displayCutout()
 
-fun View.applyInsetsAsPaddings(@InsetLocation locations: Int) {
-    applyInsetsHandler(
-        InsetsHandler(insetsTypes, PaddingStrategy(), locations),
-    )
+inline fun applyInsets(
+    insetsTypes: Int = defaultInsetsTypes,
+    block: AbstractInsetsHelper.() -> Unit,
+) {
+    InsetsHelper(insetsTypes).run(block)
 }
 
-/**
- * The difference with [applyInsetsAsPaddings] is that this function takes into account that
- * bottom sheets potentially might have maximum width not occupy the entire screen width.
- * The paddings are applied only if the bottom sheet occupies the entire window (or screen).
- */
-@SuppressLint("RestrictedApi")
-fun View.applyBottomSheetPaddings() {
-    applyInsetsHandler(
-        NonFullScreenInsetsHandler(insetsTypes, PaddingStrategy()),
-    )
-}
+@PublishedApi
+internal class InsetsHelper(
+    @param:WindowInsetsCompat.Type.InsetsType
+    private val insetsTypes: Int,
+) : AbstractInsetsHelper(), InsetsTypesProvider {
 
-fun View.applyInsetsAsMargins(@InsetLocation locations: Int, keepExisting: Boolean = false) {
-    applyInsetsHandler(
-        InsetsHandler(
-            insetsTypes,
-            MarginStrategy(this, keepExisting),
-            locations,
-        ),
-    )
-}
-
-// This makes sense as we replace one function with another.
-@Suppress("NOTHING_TO_INLINE")
-private inline fun View.applyInsetsHandler(insetsHandler: AbstractInsetsHandler) {
-    ViewCompat.setOnApplyWindowInsetsListener(this, insetsHandler)
+    override fun provideInsetsTypes(): Int = insetsTypes
 }

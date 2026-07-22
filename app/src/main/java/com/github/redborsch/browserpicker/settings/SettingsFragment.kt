@@ -13,12 +13,12 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.github.redborsch.browserpicker.R
 import com.github.redborsch.browserpicker.common.Globals
+import com.github.redborsch.browserpicker.common.tryFabHeight
 import com.github.redborsch.browserpicker.customizer.CustomizerActivity
 import com.github.redborsch.fragment.defaultFragmentTag
 import com.github.redborsch.fragment.showDialog
 import com.github.redborsch.graphics.max
-import com.github.redborsch.insets.InsetLocation
-import com.github.redborsch.insets.applyInsetsAsPaddings
+import com.github.redborsch.insets.applyInsets
 import com.github.redborsch.log.getLogger
 import com.github.redborsch.preferences.DimensionPreference
 import com.github.redborsch.preferences.EditTextPreferenceDialogWithValidation
@@ -68,7 +68,14 @@ class SettingsFragment :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        view.applyInsetsAsPaddings(InsetLocation.BOTTOM)
+        with(listView) {
+            clipToPadding = false
+            setPadding(0, 0, 0, resources.tryFabHeight)
+        }
+
+        applyInsets {
+            listView.asPaddings(keepExisting = true) { BOTTOM }
+        }
     }
 
     private fun resetPreferences() {

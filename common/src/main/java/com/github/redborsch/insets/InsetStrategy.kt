@@ -1,6 +1,5 @@
 package com.github.redborsch.insets
 
-import android.graphics.Rect
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.graphics.Insets
@@ -12,43 +11,66 @@ import com.github.redborsch.insets.InsetLocation.Companion.RIGHT
 import com.github.redborsch.insets.InsetLocation.Companion.TOP
 
 internal interface InsetStrategy {
-    fun applyInsets(view: View, @InsetLocation locations: Int, insets: Insets)
+    fun applyInsets(view: View, locations: InsetLocation, insets: Insets)
 }
 
-internal class PaddingStrategy : InsetStrategy {
+internal class PaddingStrategy(
+    view: View?,
+) : InsetStrategy {
 
-    override fun applyInsets(view: View, locations: Int, insets: Insets) {
+    private var existingLeft: Int = 0
+    private var existingTop: Int = 0
+    private var existingRight: Int = 0
+    private var existingBottom: Int = 0
+
+    init {
+        if (view != null) {
+            existingLeft = view.paddingLeft
+            existingTop = view.paddingTop
+            existingRight = view.paddingRight
+            existingBottom = view.paddingBottom
+        }
+    }
+
+    override fun applyInsets(view: View, locations: InsetLocation, insets: Insets) {
         with(view) {
             updatePadding(
-                left = locations.apply(LEFT, insets.left, paddingLeft),
-                top = locations.apply(TOP, insets.top, paddingTop),
-                right = locations.apply(RIGHT, insets.right, paddingRight),
-                bottom = locations.apply(BOTTOM, insets.bottom, paddingBottom),
+                left = locations.apply(LEFT, existingLeft + insets.left, paddingLeft),
+                top = locations.apply(TOP, existingTop + insets.top, paddingTop),
+                right = locations.apply(RIGHT, existingRight + insets.right, paddingRight),
+                bottom = locations.apply(BOTTOM, existingBottom + insets.bottom, paddingBottom),
             )
         }
     }
 }
 
 internal class MarginStrategy(
-    view: View,
-    keepExisting: Boolean,
+    view: View?,
 ) : InsetStrategy {
 
-    private val existing: Rect = if (keepExisting) {
-        val existingMargins = view.layoutParams as ViewGroup.MarginLayoutParams
-        existingMargins.run {
-            Rect(leftMargin, topMargin, rightMargin, bottomMargin)
+    private var existingLeft: Int = 0
+    private var existingTop: Int = 0
+    private var existingRight: Int = 0
+    private var existingBottom: Int = 0
+
+    init {
+        if (view != null) {
+            val existingMargins = view.layoutParams as ViewGroup.MarginLayoutParams
+            existingMargins.run {
+                existingLeft = leftMargin
+                existingTop = topMargin
+                existingRight = rightMargin
+                existingBottom = bottomMargin
+            }
         }
-    } else {
-        Rect()
     }
 
-    override fun applyInsets(view: View, locations: Int, insets: Insets) {
+    override fun applyInsets(view: View, locations: InsetLocation, insets: Insets) {
         view.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            leftMargin = locations.apply(LEFT, existing.left + insets.left, leftMargin)
-            topMargin = locations.apply(TOP, existing.top + insets.top, topMargin)
-            rightMargin = locations.apply(RIGHT, existing.right + insets.right, rightMargin)
-            bottomMargin = locations.apply(BOTTOM, existing.bottom + insets.bottom, bottomMargin)
+            leftMargin = locations.apply(LEFT, existingLeft + insets.left, leftMargin)
+            topMargin = locations.apply(TOP, existingTop + insets.top, topMargin)
+            rightMargin = locations.apply(RIGHT, existingRight + insets.right, rightMargin)
+            bottomMargin = locations.apply(BOTTOM, existingBottom + insets.bottom, bottomMargin)
         }
     }
 }

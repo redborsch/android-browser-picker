@@ -3,9 +3,8 @@ package com.github.redborsch.browserpicker.chooser
 import androidx.fragment.app.activityViewModels
 import com.github.redborsch.binding.ViewBindingFragment
 import com.github.redborsch.browserpicker.databinding.FragmentBrowserChooserBinding
-import com.github.redborsch.insets.InsetLocation
 import com.github.redborsch.insets.applyDefaults
-import com.github.redborsch.insets.applyInsetsAsPaddings
+import com.github.redborsch.insets.applyInsets
 
 class BrowserChooserFragment : ViewBindingFragment<FragmentBrowserChooserBinding>(
     FragmentBrowserChooserBinding::inflate
@@ -13,7 +12,9 @@ class BrowserChooserFragment : ViewBindingFragment<FragmentBrowserChooserBinding
     private val viewModel: BrowserChooserViewModel by activityViewModels()
 
     override fun FragmentBrowserChooserBinding.setUp() {
-        browserList.applyInsetsAsPaddings(InsetLocation { LEFT + RIGHT + BOTTOM })
+        applyInsets {
+            browserList.asPaddings { LEFT + RIGHT + BOTTOM }
+        }
         protectionLayout.applyDefaults()
 
         toolbar.setNavigationOnClickListener {

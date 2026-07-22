@@ -83,4 +83,4 @@ private fun <E> MutableList<E>.exchange(fromPosition: Int, toPosition: Int): Boo
     return false
 }
 
-private fun List<*>.isValidIndex(index: Int): Boolean = index in 0..<size
+private fun List<*>.isValidIndex(index: Int): Boolean = index in indices

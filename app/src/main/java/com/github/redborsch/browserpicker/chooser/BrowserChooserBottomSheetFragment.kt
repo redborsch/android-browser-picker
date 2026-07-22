@@ -7,7 +7,7 @@ import com.github.redborsch.browserpicker.common.Globals
 import com.github.redborsch.browserpicker.common.Settings
 import com.github.redborsch.browserpicker.databinding.FragmentBrowserChooserBottomSheetBinding
 import com.github.redborsch.fragment.BottomSheetDialogFragment
-import com.github.redborsch.insets.applyBottomSheetPaddings
+import com.github.redborsch.insets.applyInsets
 import com.github.redborsch.window.currentWindowBounds
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -43,7 +43,9 @@ class BrowserChooserBottomSheetFragment :
 
     override fun FragmentBrowserChooserBottomSheetBinding.setUp(dialog: BottomSheetDialog) {
         dialog.behavior.applySettings(viewModel.settings, dialog.context)
-        scrolledContent.applyBottomSheetPaddings()
+        applyInsets {
+            scrolledContent.forBottomSheet()
+        }
 
         BrowserListHelper(
             viewModel,

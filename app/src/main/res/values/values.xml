@@ -3,4 +3,6 @@
     <dimen name="standard_padding">16dp</dimen>
 
     <bool name="config_materialPreferenceIconSpaceReserved" tools:override="true" tools:ignore="UnusedResources">false</bool>
+
+    <dimen name="fab_height">@dimen/m3_comp_extended_fab_small_container_height</dimen>
 </resources>
