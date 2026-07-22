@@ -14,36 +14,52 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="vertical">
 
-        <include
-            android:id="@+id/browser_entry"
-            layout="@layout/item_browser_entry"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1" />
+            android:orientation="horizontal">
 
-        <!-- Image & content description are set in runtime -->
-        <ImageView
-            android:id="@+id/visibility_indicator"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_gravity="center_vertical"
-            android:background="?selectableItemBackgroundBorderless"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            tools:ignore="ContentDescription"
-            tools:src="@drawable/outline_visibility_24" />
+            <include
+                android:id="@+id/browser_entry"
+                layout="@layout/item_browser_entry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
 
-        <ImageView
-            android:id="@+id/drag_handle"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_gravity="center_vertical"
-            android:contentDescription="@null"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:src="@drawable/outline_drag_handle_24" />
+            <!-- Image & content description are set in runtime -->
+            <ImageView
+                android:id="@+id/visibility_indicator"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical"
+                android:background="?selectableItemBackgroundBorderless"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                tools:ignore="ContentDescription"
+                tools:src="@drawable/outline_visibility_24" />
+
+            <ImageView
+                android:id="@+id/drag_handle"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical"
+                android:contentDescription="@null"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:src="@drawable/outline_drag_handle_24" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/extra_description"
+            style="@style/LightText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="4dp" />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

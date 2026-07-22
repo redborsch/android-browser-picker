@@ -15,6 +15,7 @@
     <string name="internal_action_copy">Copy link</string>
     <string name="internal_action_share">Share link</string>
     <string name="internal_entry_non_browser_apps"><i>Non-browser applications</i></string>
+    <string name="internal_entry_non_browser_apps_description">Apps for specific websites, like Facebook, Reddit, YouTube or Wikipedia.</string>
     <string name="toast_link_copied_to_clipboard">Link copied to clipboard</string>
 
     <!-- Main screen -->

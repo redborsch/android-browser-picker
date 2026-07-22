@@ -1,13 +1,17 @@
 package com.github.redborsch.browserpicker.customizer
 
 import android.annotation.SuppressLint
+import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.github.redborsch.browserpicker.R
 import com.github.redborsch.browserpicker.customizer.model.CustomizerItem
+import com.github.redborsch.browserpicker.data.InternalBrowserData
 import com.github.redborsch.browserpicker.databinding.ItemCustomizerEntryBinding
+import com.github.redborsch.browserpicker.shared.model.BrowserData
 import com.github.redborsch.browserpicker.shared.ui.BrowserEntryViewHolder
 import com.github.redborsch.recyclerview.DragController
 import com.github.redborsch.recyclerview.DragHandlerTouchListener
@@ -38,6 +42,7 @@ class CustomizerViewHolder(
     fun bind(item: CustomizerItem, lifecycleScope: CoroutineScope) {
         this.item = item
         wrappedViewHolder.bind(item.browserData, lifecycleScope)
+        bindExtraDescription(item.browserData)
         bindVisibility(item)
     }
 
@@ -50,6 +55,25 @@ class CustomizerViewHolder(
         browserEntry.root.background = null
         visibilityIndicator.setOnClickListener {
             toggleVisibility()
+        }
+    }
+
+    private fun bindExtraDescription(browserData: BrowserData) {
+        val descriptionResId = if (browserData is InternalBrowserData) {
+            browserData.descriptionResId
+        } else {
+            0
+        }
+        binding.extraDescription.setTextOrHide(descriptionResId)
+    }
+
+    private fun TextView.setTextOrHide(@StringRes textResId: Int) {
+        val hasText = textResId != 0
+        isVisible = hasText
+        if (hasText) {
+            setText(textResId)
+        } else {
+            text = null
         }
     }
 
@@ -76,6 +100,7 @@ class CustomizerViewHolder(
             browserIcon.alpha = alpha
             browserName.isEnabled = item.isVisible
         }
+        binding.extraDescription.isEnabled = item.isVisible
     }
 
     private fun toggleVisibility() {

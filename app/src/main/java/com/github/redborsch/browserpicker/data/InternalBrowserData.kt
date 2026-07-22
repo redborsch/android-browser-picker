@@ -16,6 +16,8 @@ class InternalBrowserData(
     private val nameResId: Int,
     @param:DrawableRes
     private val iconResId: Int,
+    @param:StringRes
+    val descriptionResId: Int = 0,
 ) : BrowserData {
 
     override val packageName: String = Globals.internalAction(id)

@@ -6,7 +6,8 @@ class BrowserPickerRepository {
     val nonBrowserAppEntry = InternalBrowserData(
         "non-browser-apps",
         R.string.internal_entry_non_browser_apps,
-        R.drawable.outline_question_mark_24
+        R.drawable.outline_question_mark_24,
+        R.string.internal_entry_non_browser_apps_description,
     )
 
     val handlers = buildList(3) {
