@@ -20,8 +20,8 @@ android {
         applicationId = "com.github.redborsch.browserpicker"
         minSdk = 24
         targetSdk = 37
-        versionCode = 10
-        versionName = "2.1.3"
+        versionCode = 12
+        versionName = "2.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
