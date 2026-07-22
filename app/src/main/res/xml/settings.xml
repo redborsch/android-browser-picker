@@ -8,6 +8,7 @@
 
         <Preference
             android:key="@string/pref_key_browser_list_launcher"
+            android:layout="@layout/callable_preference"
             android:persistent="false"
             android:title="@string/pref_title_customize_browser_list" />
 
@@ -67,6 +68,7 @@
             android:dialogMessage="@string/pref_dialog_message_test_url"
             android:dialogTitle="@string/pref_dialog_title_test_url"
             android:key="@string/pref_key_test_url"
+            android:layout="@layout/callable_preference"
             android:title="@string/pref_title_test_url"
             app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>

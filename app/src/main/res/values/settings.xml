@@ -22,7 +22,7 @@
     <string name="pref_dialog_title_test_url">Customize test URL</string>
     <string name="pref_dialog_message_test_url">It is used to try the app functionality and to retrieve a browser list in the customization screen, not when opening links.</string>
 
-    <string name="pref_title_customize_browser_list">Customize browser list and URL actions…</string>
+    <string name="pref_title_customize_browser_list">Customize browser list and URL actions</string>
 
     <string name="settings_category_look_and_feel">Look and feel</string>
     <string name="settings_category_behavior">Behavior</string>
