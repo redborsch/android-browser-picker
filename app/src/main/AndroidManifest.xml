@@ -27,7 +27,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:stateNotNeeded="true"
-            android:taskAffinity="com.github.redborsch.browserpicker.BrowserChooser"
+            android:taskAffinity="com.github.redborsch.browserpicker.ChooserActivity"
             android:theme="@style/Theme.BrowserPicker.Transparent">
 
             <intent-filter>

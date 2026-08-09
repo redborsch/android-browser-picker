@@ -70,7 +70,7 @@ abstract class AbstractChooserActivity : AppCompatActivity {
         // Prevents potential android.os.FileUriExposedException
         if (intent.data?.scheme == "file") return
 
-        val context = this@AbstractChooserActivity
+        val context = this
         Toast.makeText(
             context,
             R.string.toast_send_intent_warning,
